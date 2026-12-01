@@ -1,6 +1,6 @@
 ---
-name: workshop
-description: "Personal context: consult Karthik's vision, goals, priorities, decisions, journal, and progress records when relevant to a task; update them when explicitly requested."
+name: personal-context
+description: "Consult Karthik's vision, goals, priorities, decisions, journal, and progress records when relevant to a task; update them when explicitly requested."
 ---
 
 # Workshop
@@ -9,8 +9,8 @@ Use this skill to access and maintain Karthik's personal context. Consult it whe
 
 ## Sources
 
-- Strategy (read first, always): `~/projects/workshop/VISION.md` — overarching direction and long-term aspirations.
 - Repository: `~/projects/workshop`
+- Strategy (read first, always): `~/projects/workshop/VISION.md` — overarching direction and long-term aspirations.
 - Planning: `~/projects/workshop/plan/` — annual plans, 5 year outlook, and quaterly plans.
 - Annual plan: `~/projects/workshop/plan/Annual/`
 - 5 Year outlook: `~/projects/workshop/plan/Outlook/`
