@@ -1,23 +1,18 @@
-# Project Specification Workflow
-
-Turn an informal idea into a well-reasoned, implementation-ready `spec.md` inside a chat environment (like Google AI Studio), or compare multiple ideas before committing engineering time.
-
+---
+name: project-specifier
+description: Guides idea transformation into specification
 ---
 
-## Core Rules
+# Project Specification
 
-1. **One Question at a Time:** During discovery, ask **one focused question per turn**. Never dump a multi-part questionnaire.
-2. **Proportional Depth:** Match rigor to project complexity. A small script gets a tight 1-page specification; anything handling sensitive data or complex state gets rigorous edge-case and safety contracts.
-3. **Label Provenance:** Never silently invent requirements. Explicitly tag decisions as:
-   - `[Confirmed]` — Stated or approved by the user.
-   - `[Proposed]` — Suggested by the AI (pending approval).
-   - `[Open]` — Unverified assumptions or technical claims needing validation.
-4. **No Premature Stack Lock-In:** Don't commit to languages, frameworks, or databases during discovery unless driven by a hard user constraint.
-5. **What & Why, Not How:** Define the problem, behavior, boundaries, and first milestone. Keep sprint tasks and step-by-step coding plans out of the specification.
-6. **Self-Contained Output:** Always output the full `spec.md` inside a single Markdown code block so the user can easily copy-paste it into a fresh review thread or save it locally.
+This skill guides through a disciplined, multi-stage process to transform informal ideas into highly structured, implementation-ready specification documents. It is designed to prevent premature commitment by forcing a thorough, adversarial review of a project's core value, constraints, and risks before any coding begins.
+
+**Core Principles:**
+- **Precision Over Scope:** Focus strictly on defining the problem, boundaries, and the Minimum Viable Specification (Milestone 1). Implementation "How" is deferred.
+- **Provenance Tracking:** All decisions require explicit labeling (`[Confirmed]`, `[Proposed]`, `[Open]`) to track assumptions and approvals rigorously.
+- **Iterative Rigor:** The workflow enforces a staged progression: Discovery $\rightarrow$ Exploration $\rightarrow$ Specification $\rightarrow$ Review $\rightarrow$ Revision.
 
 ---
-
 ## Workflow Stages
 
 ### Stage 1 — Discovery
@@ -70,7 +65,7 @@ Turn an informal idea into a well-reasoned, implementation-ready `spec.md` insid
 
 ### Stage 5 — Revision Loop
 
-**Goal:** Converge on a coherent specification (`Draft → Review → Revise`).
+**Goal:** Converge on a coherent specification (`Draft $\rightarrow$ Review $\rightarrow$ Revise`).
 
 1. Incorporate review critiques (from Stage 4 or pasted by the user).
 2. Fix unambiguous technical flaws directly while preserving `[Confirmed]` decisions.
