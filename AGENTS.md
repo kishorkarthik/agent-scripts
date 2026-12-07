@@ -19,3 +19,12 @@
 - Shell commands: Use `cd` to enter a project directory rather than `git -C`. After an unexpected command failure, verify the working directory with `pwd`.
 - Never commit secrets, `.env` files, API keys, access tokens, private keys, or local scratch artifacts.
 - Prefer the configured DuckDuckGo MCP for web searches; do not require the user to specify the search provider.
+
+## Standards and Interoperability
+
+- Prefer established open standards over custom formats, protocols, and conventions.
+- Use Agent Skills for reusable capabilities and AGENTS.md for agent instructions.
+- Use MCP for standardized tool and context integration.
+- Keep platform-specific configuration in adapters; avoid duplicating canonical capabilities.
+- Before introducing an abstraction, check whether an existing standard already addresses the need.
+- When standards leave a genuine gap, keep custom solutions minimal and document the rationale.
