@@ -21,13 +21,13 @@ description: "Short description of the skill and when to use it."
 ---
 ```
 
-Register skills globally with Claude Code:
+Register skills globally for Claude Code and other compatible agents:
 
 ```bash
 ./scripts/register-skills.sh
 ```
 
-The script discovers available skills and creates symlinks in `~/.claude/skills/`. Run it again whenever a skill is added.
+The script discovers available skills and creates symlinks in `~/.claude/skills/` and `~/.agents/skills/`. Run it again whenever a skill is added.
 
 ## DuckDuckGo MCP
 
