@@ -18,6 +18,8 @@
 ## Core
 
 - Workspace root: `~/projects`. All projects belong under this directory.
+- Commits: Prefer atomic commits that represent one logical change. Keep unrelated changes separate. Before committing, inspect the staged diff and run relevant tests. 
+- Do not bundle an entire implementation into one commit when it can reasonably be divided into independently understandable units.
 - Commit messages: Follow Conventional Commits (`feat`, `fix`, `chore`, `refactor`, `build`, `test`, `docs`, `ci`, `style`, `perf`).
 - Destructive Git operations require explicit user authorization, including `reset --hard`, `clean`, and `restore` when discarding changes.
 - Shell commands: Use `cd` to enter a project directory rather than `git -C`. After an unexpected command failure, verify the working directory with `pwd`.
