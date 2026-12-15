@@ -1,6 +1,6 @@
 ---
 name: personal-schedule
-description: plan or schedule their day, turn priorities or tasks into calendar events, do multi-day or weekly planning, rearrange existing blocks, add/update/remove time blocks, or check availability.
+description: plan or schedule day, turn priorities or tasks into calendar events, do multi-day or weekly planning, rearrange existing blocks, add/update/remove time blocks, or check availability.
 ---
 
 # Personal Schedule
