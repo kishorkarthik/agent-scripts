@@ -1,9 +1,9 @@
 ---
-name: personal-calendar-scheduling
-description: Schedule and manage personal calendar events around coursework, side gig, and workshop blocks with continuous gap-filling and color coding. Use when the user asks to plan or schedule their day, turn priorities or tasks into calendar events, do multi-day or weekly planning, rearrange existing blocks, add/update/remove time blocks, or check availability.
+name: personal-schedule
+description: plan or schedule their day, turn priorities or tasks into calendar events, do multi-day or weekly planning, rearrange existing blocks, add/update/remove time blocks, or check availability.
 ---
 
-# Personal Calendar Scheduling
+# Personal Schedule
 
 Turn daily plans, priorities, and tasks into time-blocked calendar schedules tailored to your core blocks, gap-filling preference, and color coding.
 
