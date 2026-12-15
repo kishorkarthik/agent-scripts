@@ -1,0 +1,253 @@
+/*
+  tokens-starter.css
+  ------------------
+  A scaffold, not a theme. Every value marked TODO is a placeholder that
+  the design plan must replace; the neutral greys and system fonts here are
+  deliberately plain so that nothing in this file can be mistaken for a
+  design decision. Delete what you do not use.
+
+  Structure: layers first, then tokens, then a small base, then layout
+  primitives that own spacing, then accessibility and motion safety nets.
+*/
+
+@layer reset, tokens, base, layout, components, utilities;
+
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/* ------------------------------------------------------------------ */
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* --- Palette: world names (TODO: rename to the subject's materials) --- */
+    --world-ground: #e9e8e4;  /* TODO */
+    --world-ink:    #20201e;  /* TODO */
+    --world-tone-1: #cfcdc6;  /* TODO supporting tone */
+    --world-tone-2: #6a6862;  /* TODO muted text; verify >= 4.5:1 on ground */
+    --world-accent: #1f4fa3;  /* TODO the one color with one job */
+    --world-signal: #b3261e;  /* TODO status color, if the design needs one */
+
+    /* --- Palette: roles (components use only these) --- */
+    --color-ground: var(--world-ground);
+    --color-ink: var(--world-ink);
+    --color-surface: var(--world-tone-1);
+    --color-muted: var(--world-tone-2);
+    --color-accent: var(--world-accent);
+    --color-signal: var(--world-signal);
+    --color-rule: color-mix(in oklab, var(--color-ink) 35%, var(--color-ground)); /* keep >= 3:1 if rules carry structure */
+    --color-focus: var(--color-accent);
+
+    /* --- Type families (TODO: replace; keep full fallback stacks) --- */
+    --font-text: ui-serif, Charter, "Iowan Old Style", Georgia, serif;     /* TODO */
+    --font-display: var(--font-text);                                     /* TODO */
+    --font-data: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; /* TODO; only for code and codes */
+
+    /* --- Fluid type scale ---
+       Change --ratio to retune every step. Body grows from 17px at a
+       360px viewport to 19px at 1280px (see references/typography.md). */
+    --ratio: 1.25;
+    --step-0: clamp(1.0625rem, 1.0136rem + 0.2174vw, 1.1875rem);
+    --step--1: calc(var(--step-0) / var(--ratio));
+    --step-1: calc(var(--step-0) * var(--ratio));
+    --step-2: calc(var(--step-1) * var(--ratio));
+    --step-3: calc(var(--step-2) * var(--ratio));
+    --step-4: calc(var(--step-3) * var(--ratio));
+    --step-5: calc(var(--step-4) * var(--ratio));
+
+    --leading-text: 1.55;
+    --leading-heading: 1.12;
+    --leading-tight: 1.02;
+    --measure: 65ch;
+    --tracking-display: -0.02em;
+    --tracking-label: 0.06em;
+
+    /* --- Spacing (4px base). Larger steps are fluid. --- */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: clamp(2rem, 1.6rem + 1.5vw, 3rem);
+    --space-8: clamp(3rem, 2.4rem + 2.5vw, 4.5rem);
+    --space-9: clamp(4rem, 3rem + 4vw, 7rem);
+    --space-section: var(--space-9);
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+    --page-max: 72rem;
+
+    /* --- Shape and depth (TODO: at most two radii, or none) --- */
+    --radius-control: 2px;
+    --radius-container: 10px;
+    --border: 1px solid var(--color-rule);
+    --shadow-raised: 0 1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent); /* TODO choose one depth strategy */
+
+    /* --- Motion --- */
+    --dur-quick: 120ms;
+    --dur-base: 200ms;
+    --dur-slow: 320ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);
+    --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+
+    /* --- Focus --- */
+    --focus-ring: 3px solid var(--color-focus);
+    --focus-offset: 3px;
+  }
+
+  /* Dark variant: a separate design, not an inversion. Re-verify contrast.
+     Users can force either theme with data-theme on <html>. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --world-ground: #1a1b1c;  /* TODO */
+      --world-ink:    #e8e6e1;  /* TODO */
+      --world-tone-1: #26282a;  /* TODO */
+      --world-tone-2: #a3a39d;  /* TODO */
+      --world-accent: #7fa6e6;  /* TODO lighter, slightly less chroma */
+    }
+  }
+  :root[data-theme="dark"] {
+    --world-ground: #1a1b1c;
+    --world-ink:    #e8e6e1;
+    --world-tone-1: #26282a;
+    --world-tone-2: #a3a39d;
+    --world-accent: #7fa6e6;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reset (minimal)                                                     */
+/* ------------------------------------------------------------------ */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  p, li, h1, h2, h3, h4 { overflow-wrap: break-word; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    line-height: var(--leading-text);
+    font-optical-sizing: auto;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--step-5); line-height: var(--leading-tight); }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-2); }
+  h4 { font-size: var(--step-1); }
+
+  p { text-wrap: pretty; max-width: var(--measure); }
+  small, .small { font-size: var(--step--1); }
+
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
+  a:hover { text-decoration-thickness: 0.14em; }
+
+  /* Numbers that align in columns */
+  table, .tabular { font-variant-numeric: tabular-nums; }
+
+  ::selection { background: color-mix(in oklab, var(--color-accent) 30%, transparent); }
+
+  /* Visible keyboard focus. Never remove without replacing. */
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Anchored targets clear any sticky header */
+  :target { scroll-margin-top: calc(var(--space-8) + env(safe-area-inset-top, 0px)); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout primitives: these own spacing so components do not have to   */
+/* ------------------------------------------------------------------ */
+@layer layout {
+  /* One class owns vertical rhythm between sections. Components never
+     set outer margin; this prevents padding rules from cancelling. */
+  .section { padding-block: var(--section-pad, var(--space-section)); }
+  .section--tight { --section-pad: var(--space-7); }
+
+  /* Page container with a considered max width and fluid gutters */
+  .wrap {
+    width: min(100% - 2 * var(--gutter), var(--page-max));
+    margin-inline: auto;
+  }
+  .wrap--narrow { --page-max: 44rem; }
+  .wrap--wide { --page-max: 90rem; }
+
+  /* Vertical flow spacing between children, controlled by one variable */
+  .stack > * + * { margin-block-start: var(--stack-gap, var(--space-4)); }
+
+  /* Horizontal grouping that wraps */
+  .cluster { display: flex; flex-wrap: wrap; gap: var(--cluster-gap, var(--space-3)); align-items: center; }
+
+  /* Intrinsic responsive grid: columns appear as space allows */
+  .auto-grid {
+    display: grid;
+    gap: var(--grid-gap, var(--space-5));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
+  }
+
+  /* Wide content scrolls inside itself, never the page */
+  .scroll-x { overflow-x: auto; max-width: 100%; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; inset-inline-start: var(--space-3); inset-block-start: -4rem;
+    background: var(--color-ink); color: var(--color-ground);
+    padding: var(--space-2) var(--space-4); z-index: 100;
+  }
+  .skip-link:focus { inset-block-start: var(--space-3); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Safety nets                                                         */
+/* ------------------------------------------------------------------ */
+/* Reduced motion. Better still: design the reduced version of your one
+   orchestrated moment on purpose (final state at once, short fade). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Higher contrast on request */
+@media (prefers-contrast: more) {
+  :root { --color-rule: var(--color-ink); }
+}
+
+/* Forced colors (Windows High Contrast): let the system recolor */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; }
+}
